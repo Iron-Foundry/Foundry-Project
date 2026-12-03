@@ -72,6 +72,8 @@ services:
     build:
       context: ./lavalink
     restart: unless-stopped
+    depends_on:
+      - yt-cipher
     logging: *default-logging
     environment:
       _JAVA_OPTIONS: -Xmx512M
@@ -89,6 +91,22 @@ services:
       timeout: 5s
       retries: 5
       start_period: 60s
+
+  # YouTube stream URL deciphering for Lavalink's youtube-plugin
+  # (plugins.youtube.remoteCipher in lavalink/application.yml). Internal only:
+  # no published port and no Traefik route, so it runs without an API token.
+  # Built from upstream at a pinned commit. The image is distroless and has no
+  # shell, so it has no healthcheck.
+  yt-cipher:
+    build:
+      context: https://github.com/kikkia/yt-cipher.git#91d55a24fafd83fa85f72dfe6914626b05f799f6
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      # The yt-cipher README: only the IAS script variant works consistently.
+      OVERRIDE_PLAYER_VARIANT: IAS
+    networks:
+      - foundry
 
   # ── Backend ─────────────────────────────────────────────────────────
 

@@ -47,10 +47,12 @@ lavalink:
     youtubePlaylistLoadLimit: 6
     soundcloudSearchEnabled: true
     soundcloudFilterOutPreviewTracks: true
+    # yt-cipher's README advises 10 s: deciphering a new player script can take
+    # longer than 3 s, and a timeout fails the track.
     timeouts:
-      connectTimeoutMs: 3000
-      connectionRequestTimeoutMs: 3000
-      socketTimeoutMs: 3000
+      connectTimeoutMs: 10000
+      connectionRequestTimeoutMs: 10000
+      socketTimeoutMs: 10000
 
 plugins:
   youtube:
@@ -58,11 +60,19 @@ plugins:
     allowSearch: true
     allowDirectVideoIds: true
     allowDirectPlaylistIds: true
+    # IOS needs no cipher. It must stay after WEB: with IOS first, ytsearch
+    # returns nothing (lavalink-devs/youtube-source issue #250).
     clients:
       - MUSIC
       - ANDROID_VR
       - WEB
+      - IOS
       - WEBEMBEDDED
+    # The local cipher fails on the current YouTube player scripts, and the
+    # plugin maintainer advises a remote cipher server (issue #240). The
+    # yt-cipher service in docker-compose.yml is internal to the foundry network.
+    remoteCipher:
+      url: "http://yt-cipher:8001"
 
   lavasrc:
     # Spotify cannot be streamed by a bot. LavaSrc resolves Spotify metadata and
