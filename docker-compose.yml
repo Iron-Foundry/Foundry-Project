@@ -62,15 +62,15 @@ services:
   # Audio node for the discord-utils music bots. Internal only - never routed
   # through Traefik.
   #
-  # Plugins are re-downloaded from Maven on every boot, deliberately. A named
-  # volume on /opt/Lavalink/plugins does NOT work: the image ships no plugins
-  # directory, so Docker has no ownership to copy and creates the volume as
-  # root:root, while the container runs as uid 322 - the download then dies with
-  # "./plugins/youtube-plugin-1.18.2.jar (Permission denied)" and Spring aborts
-  # startup. Without the mount, Lavalink creates the directory itself inside its
-  # own 322-owned WORKDIR. Two jars take a couple of seconds to fetch.
+  # The image carries a youtube-plugin built from source (lavalink/Dockerfile).
+  # LavaSrc downloads from Maven on every boot into the same ./plugins
+  # directory, deliberately. Never mount a volume on /opt/Lavalink/plugins: the
+  # volume hides the built youtube-plugin jar. A new volume also belongs to
+  # root:root, while the container runs as uid 322, so the download dies with
+  # "Permission denied" and Spring aborts startup.
   lavalink:
-    image: ghcr.io/lavalink-devs/lavalink:4.2.2-alpine
+    build:
+      context: ./lavalink
     restart: unless-stopped
     logging: *default-logging
     environment:
