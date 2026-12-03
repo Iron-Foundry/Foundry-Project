@@ -269,7 +269,8 @@ Non-negotiable, because each one is a silent-misroute bug rather than an error:
   `lavalink/application.yml` mounted read-only. `lavalink/Dockerfile` builds youtube-plugin from source at
   youtube-source `e41dd95` with the `ANDROID_VR` client version `1.65.10` (upstream issue #255), into the image.
   The server resolves lavasrc-plugin from Maven, so no jars are in the repo. Versions pinned to Lavalink `4.2.2`,
-  lavasrc-plugin `4.8.3`.
+  lavasrc-plugin `4.8.3`. The `yt-cipher` service (kikkia/yt-cipher at `91d55a2`, internal only) deciphers
+  YouTube stream URLs for the plugin through `plugins.youtube.remoteCipher`.
 - Secrets into Infisical: 5 player bot tokens, `LAVALINK_PASSWORD`, `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`.
 - New `ConfigVars` entries in `discord-utils/core/config.py`, propagated to `.env.example`, `README.md` env
   table, and every compose file per project rule.
@@ -859,7 +860,7 @@ had queued from the site, and a raw snowflake under it.
 |---|---|
 | U1r fails at runtime despite the server source | Run one Lavalink node per bot. Costs memory, changes nothing above the client layer. |
 | A player silently gets another bot's node | Structural: `nodes=[own_node]` is always passed explicitly, asserted in a Stage 2 test that stands up 2 nodes and checks `player.node.identifier` matches the leasing bot. |
-| YouTube blocking despite home hosting (U6) | Seen from 2026-09-05: YouTube bot-checks the `ANDROID_VR` client version that youtube-plugin 1.18.2 hardcodes. `lavalink/Dockerfile` builds the plugin with `1.65.10`. Replace that build with a release when one carries the bump. If blocking returns, add a remote cipher server, `poToken` or oauth, noting the README's burner-account warning. |
+| YouTube blocking despite home hosting (U6) | Seen from 2026-09-05: YouTube bot-checks the `ANDROID_VR` client version that youtube-plugin 1.18.2 hardcodes. `lavalink/Dockerfile` builds the plugin with `1.65.10`. Replace that build with a release when one carries the bump. With the bump, YouTube refused the `ANDROID_VR` stream with HTTP 403, and the local cipher fails on the current player scripts. The plugin maintainer advises a remote cipher server (youtube-source issue #240), so the `yt-cipher` service deciphers the stream URLs. If blocking returns, add `poToken` or oauth, noting the README's burner-account warning. SoundCloud gives no fallback while lavaplayer rejects SoundCloud's HLS AAC streams (lavaplayer issue #204). |
 | Spotify mirroring resolves the wrong track | The mirror is resolved client-side in `resolve.py` with LavaSrc's own ISRC-first order, so the panel can show the real `played_source` and URI and the user can skip a bad match. Resolving it server-side would have made that invisible. |
 | Panel edit rate limit | Structural: edit on state change only, relative timestamps instead of animation. |
 | Interaction volume from panel buttons | Live activity is a capped Valkey ring buffer, never persisted rows. |
