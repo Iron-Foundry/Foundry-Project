@@ -24,6 +24,14 @@ ITEMS = [
     (21992, "Vorki", 1, 0, 1286, ""),
 ]
 
+ROUND_5 = [
+    ("S1 Black stroke", "A hard 1px black outline, as on the in-game item sprites, then today's glow.", "var(--s1)"),
+    ("S2 Blue stroke", "A hard 1px outline in the theme blue, then today's glow.", "var(--s2)"),
+    ("S3 Orange stroke", "A hard 1px outline in the theme orange, then today's glow.", "var(--s3)"),
+    ("S4 Text stroke", "A hard 1px outline in the text colour: light in dark mode, dark in light mode, then today's glow.", "var(--s4)"),
+    ("Today", "The built G2 Rim split 45 up, dimmed: a soft 1px blue rim and the split glow.", "var(--today)"),
+]
+
 ROUND_4 = [
     ("G2 Rim split 45 up, dimmed", "Round 3 up, with the orange glow at 60% and the blue glow at 55%.", "var(--g2-rim-up-dim)"),
     ("G2 Rim split 45 down, dimmed", "Round 3 down, with the orange glow at 60% and the blue glow at 55%.", "var(--g2-rim-down-dim)"),
@@ -141,6 +149,17 @@ TOKENS = """
     drop-shadow(1.5px -1.5px 3px var(--g2-orange-dim)) drop-shadow(-1.5px 1.5px 3px var(--g2-blue-dim));
   --g2-rim-down-dim: drop-shadow(0 0 1px var(--mk-blue))
     drop-shadow(1.5px 1.5px 3px var(--g2-orange-dim)) drop-shadow(-1.5px -1.5px 3px var(--g2-blue-dim));
+  --today: drop-shadow(0 0 1px var(--mk-blue))
+    drop-shadow(1.5px -1.5px 3px color-mix(in srgb, var(--primary) 60%, transparent))
+    drop-shadow(-1.5px 1.5px 3px color-mix(in srgb, var(--mk-blue) 55%, transparent));
+  --s1: drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000)
+    drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000) var(--today);
+  --s2: drop-shadow(1px 0 0 var(--mk-blue)) drop-shadow(-1px 0 0 var(--mk-blue))
+    drop-shadow(0 1px 0 var(--mk-blue)) drop-shadow(0 -1px 0 var(--mk-blue)) var(--today);
+  --s3: drop-shadow(1px 0 0 var(--mk-orange)) drop-shadow(-1px 0 0 var(--mk-orange))
+    drop-shadow(0 1px 0 var(--mk-orange)) drop-shadow(0 -1px 0 var(--mk-orange)) var(--today);
+  --s4: drop-shadow(1px 0 0 var(--foreground)) drop-shadow(-1px 0 0 var(--foreground))
+    drop-shadow(0 1px 0 var(--foreground)) drop-shadow(0 -1px 0 var(--foreground)) var(--today);
 }
 :root {
   --g3: drop-shadow(0 0 1px #ff6a00) drop-shadow(0 0 5px rgb(255 179 71 / 0.6));
@@ -176,6 +195,9 @@ def page() -> str:
 <main class="p-6 space-y-4">
 <h1 class="font-rs-bold text-2xl text-mark">Frenzy item glow</h1>
 <p class="text-sm text-muted-foreground">A drop shadow on the item icons of a frenzy card. Each row shows the card at the phone, medium and wide board widths, in dark and light mode. The card is mock data on real Vorkath art.</p>
+<h2 class="font-rs-bold text-xl">Round 5: an outline stroke inside the glow</h2>
+<p class="text-sm text-muted-foreground">A hard 1px outline around the item icon, drawn before today's glow, so the icon edge stays sharp against the shadow. Each stroke keeps today's glow outside it.</p>
+{table(ROUND_5)}
 <h2 class="font-rs-bold text-xl">Round 4: the round 3 glow, dimmed</h2>
 <p class="text-sm text-muted-foreground">Both round 3 diagonals with a dimmer split glow. The blue rim keeps its strength.</p>
 {table(ROUND_4)}
