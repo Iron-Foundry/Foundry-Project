@@ -1,6 +1,7 @@
 {
   "_comment": "The frenzy Discord seam. api-backend publishes `command` on `channel`. discord-server applies it to the guild and POSTs `result` to /frenzy/events/{event_id}/discord/result with METRICS_API_KEY in a verification-code header. Every command carries the full desired shape. Asserted by api-backend/app/tests/test_frenzy_discord.py, app/tests/integration/test_frenzy_discord_integration.py and discord-server/tests/test_frenzy_contract.py.",
   "channel": "foundry:frenzy_discord",
+  "_claimed_comment": "`command.claimed_ids` lists every Discord id api-backend records for another event. A setup claims an existing object only when the site has no id for it, and never one in this list.",
   "_standings_comment": "`standings_command` redraws the standings card in the standings channel. The bot edits the message `standings_message_id` names, or posts a new one when it is null or gone, then POSTs `standings_report` to /frenzy/events/{event_id}/discord/standings. `colour_index` is the team's board position, so a team keeps its colour when the rank changes.",
   "actions": ["setup", "sync", "teardown", "teardown_team", "standings"],
   "voice_channels_per_team": 3,
@@ -14,6 +15,7 @@
     "standings_channel_id": null,
     "announcements_channel_id": null,
     "rules_message_id": null,
+    "claimed_ids": ["930000000000000001"],
     "teams": [
       {
         "team_id": "41",
