@@ -1,0 +1,80 @@
+{
+  "_comment": "The frenzy Discord seam. api-backend publishes `command` on `channel`. discord-server applies it to the guild and POSTs `result` to /frenzy/events/{event_id}/discord/result with METRICS_API_KEY in a verification-code header. Every command carries the full desired shape. Asserted by api-backend/app/tests/test_frenzy_discord.py, app/tests/integration/test_frenzy_discord_integration.py and discord-server/tests/test_frenzy_contract.py.",
+  "channel": "foundry:frenzy_discord",
+  "_standings_comment": "`standings_command` redraws the standings card in the standings channel. The bot edits the message `standings_message_id` names, or posts a new one when it is null or gone, then POSTs `standings_report` to /frenzy/events/{event_id}/discord/standings. `colour_index` is the team's board position, so a team keeps its colour when the rank changes.",
+  "actions": ["setup", "sync", "teardown", "teardown_team", "standings"],
+  "voice_channels_per_team": 3,
+  "command": {
+    "action": "setup",
+    "event_id": "7",
+    "event_name": "PVM Frenzy",
+    "rules": "1. Screenshot every drop.\n2. Be kind.",
+    "category_id": null,
+    "rules_channel_id": null,
+    "standings_channel_id": null,
+    "announcements_channel_id": null,
+    "rules_message_id": null,
+    "teams": [
+      {
+        "team_id": "41",
+        "role_id": null,
+        "category_id": null,
+        "general_channel_id": null,
+        "planning_channel_id": null,
+        "voice_channel_ids": [],
+        "name": "Abyssal Ashes",
+        "slug": "abyssal-ashes",
+        "member_user_ids": ["111222333444555666", "222333444555666777"]
+      }
+    ]
+  },
+  "result": {
+    "category_id": 910000000000000001,
+    "rules_channel_id": 910000000000000002,
+    "standings_channel_id": 910000000000000003,
+    "announcements_channel_id": 910000000000000004,
+    "rules_message_id": 910000000000000005,
+    "teams": [
+      {
+        "team_id": 41,
+        "role_id": 910000000000000010,
+        "category_id": 910000000000000011,
+        "general_channel_id": 910000000000000012,
+        "planning_channel_id": 910000000000000013,
+        "voice_channel_ids": [910000000000000014, 910000000000000015, 910000000000000016]
+      }
+    ]
+  },
+  "teardown_team_command": {
+    "action": "teardown_team",
+    "event_id": "7",
+    "team": {
+      "team_id": "41",
+      "role_id": "910000000000000010",
+      "category_id": "910000000000000011",
+      "general_channel_id": "910000000000000012",
+      "planning_channel_id": "910000000000000013",
+      "voice_channel_ids": ["910000000000000014", "910000000000000015", "910000000000000016"]
+    }
+  },
+  "standings_command": {
+    "action": "standings",
+    "event_id": "7",
+    "event_name": "PVM Frenzy",
+    "standings_channel_id": "910000000000000003",
+    "standings_message_id": null,
+    "teams": [
+      {"name": "Iron Hartley", "colour_index": 1, "total_points": 45975, "pending_points": 0},
+      {"name": "Abyssal Ashes", "colour_index": 0, "total_points": 39400, "pending_points": 3150}
+    ]
+  },
+  "standings_report": {"standings_message_id": 910000000000000006},
+  "teardown_result": {
+    "category_id": null,
+    "rules_channel_id": null,
+    "standings_channel_id": null,
+    "announcements_channel_id": null,
+    "rules_message_id": null,
+    "teams": []
+  }
+}
