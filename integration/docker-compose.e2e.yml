@@ -49,6 +49,9 @@ services:
       FRONTEND_URL: http://127.0.0.1:3000
       PUBLIC_API_URL: http://127.0.0.1:8000
       JWT_SECRET: e2e-test-secret-e2e-test-secret-01
+      CLANSOCKET_DESTINATION_SECRET: oscw_e2e-clansocket-secret
+      OSRSCLANS_CLAN_TOKEN: e2e-clan-token
+      OSRSCLANS_CLAN_SLUG: e2e-clan
       METRICS_API_KEY: e2e-metrics-key
       DISCORD_CLIENT_ID: e2e
       DISCORD_CLIENT_SECRET: e2e
