@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 0, "points": 0},
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 1, "points": 453},
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 6, "points": 2718},
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 7, "points": 2945},
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 12, "points": 4080},
+    {"item": {"points": 453, "required": 6, "duplicate_required": 6}, "obtained": 20, "points": 4080},
+    {"item": {"points": 5, "required": 1, "duplicate_required": 1}, "obtained": 1, "points": 5},
+    {"item": {"points": 5, "required": 1, "duplicate_required": 1}, "obtained": 2, "points": 8},
+    {"item": {"points": 5, "required": 1, "duplicate_required": 1}, "obtained": 3, "points": 8},
+    {"item": {"points": 5, "required": 2, "duplicate_required": 0}, "obtained": 1, "points": 5},
+    {"item": {"points": 5, "required": 2, "duplicate_required": 0}, "obtained": 3, "points": 10},
+    {"item": {"points": 10}, "obtained": 3, "points": 15}
+  ]
+}
