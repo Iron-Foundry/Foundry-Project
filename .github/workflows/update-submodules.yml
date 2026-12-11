@@ -29,6 +29,14 @@ jobs:
           token: ${{ secrets.SUBMODULE_PAT }}
           submodules: true
 
+      # A submodule push is often followed within minutes by a root push that
+      # carries the same pointer with other root files. Committing at once made
+      # that root push fail with "fetch first" and need a rebase. Waiting first
+      # lets the root push land; the loop then finds no change and exits.
+      - name: Wait for a root push that carries the pointer
+        if: github.event_name == 'repository_dispatch'
+        run: sleep 90
+
       - name: Advance submodule pointer and push
         env:
           SUB_RAW: ${{ github.event.client_payload.submodule || inputs.submodule }}
