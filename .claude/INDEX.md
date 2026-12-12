@@ -22,7 +22,7 @@
 - `designs/` — specs and stage trackers, e.g. `MUSIC_BOTS.md`. `fixtures/` — cross-service contract fixtures both sides assert against.
 
 ## Reference repos (D:\claude-git-references)
-- `wise-old-man-repo` — WiseOldMan (github.com/wise-old-man/wise-old-man). Used with `add-metric` skill for WOM metric additions.
+- `wise-old-man-repo` — WiseOldMan (github.com/wise-old-man/wise-old-man). Used with `add-metric` skill for WOM metric additions. Multi-metric competitions: `docs/docs/api/competitions/competition-type-definitions.md` (`metrics[]` with weights, per-metric `deltas` plus `"total"`; `metric`, `progress` and `levels` deprecated) and `competition-endpoints.mdx`; the accepted query params are in `server/src/api/modules/competitions/competition.router.ts:308` (no `date`, `top5-progress` is now `top-history`).
 - `clansocket-osrs-cache-extractor-repo` — clansocket OSRS cache extractor. Reference for OSRS cache decoding and 2D item-icon rendering (model lighting/camera/HSL, `app/models/`).
 - `discord.py-repo` — discord.py (github.com/Rapptz/discord.py). Library source for the discord-server/discord-utils/discord-event submodules (commands, app_commands, UI, intents).
 - `cache-mediawiki-repo` — osrs-wiki cache-mediawiki. OSRS cache -> MediaWiki scripts; reference for cache decode and definition extraction.
