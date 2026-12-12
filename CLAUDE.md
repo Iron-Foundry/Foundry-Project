@@ -75,6 +75,7 @@ Memory and process
 - `a_gap_exists_in_the_game`: before you report a missing OSRSClans value as a gap, confirm that the game defines that value. A rate the game does not have, or one the caller queries, is not a gap. Digest: [[osrsclans-api-is-the-art-source]].
 - `check_the_live_service`: "check <service>'s docs, routes or data" means fetch the deployed service (`/openapi.json`, `/docs`, one sample request), never its local repo or git log. Digest: [[check-the-live-service]].
 - `other_repos_are_not_yours`: work in another repository is the one act the operator asks for; never track, gate-check or remind about its todo rows or releases. Digest: [[other-repos-are-not-yours]].
+- `grep_from_the_writer`: before you hand over a grep for a log line, read the code or library that writes the line and build the pattern from its format. Digest: [[api-access-log-format]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK
