@@ -67,6 +67,7 @@ The preview bench is the `previews/` folder at the repository root. Where the wo
 | --- | --- |
 | The Tile Race progress bar pans and shifts its hue without end | `.tilerace-progress-track` in `web-app/styles/globals.css` |
 | The frenzy draft's on-the-clock captain name pulses without end. It and the T4 pick spotlight also play under `prefers-reduced-motion`, by the operator's ruling | `.draft-clock-pulse` and the `draft-*` motion classes in `web-app/styles/globals.css` |
+| A frenzy card with Frenzy active burns on its bottom edge, with flame tongues and rising embers, without end. It also plays under `prefers-reduced-motion`, by the operator's ruling, through `!important` animations that beat the stop in `web-app/src/index.css` | the `frenzy-fire-*` classes in `web-app/styles/globals.css` |
 - `type_sizes_are_rem`: a type size is a rem token, never a px value. The reader's text size is the root font size.
 - `classes_are_tokens`: a class names a theme token or a native step, never a bracket value. A missing value becomes a token first.
 

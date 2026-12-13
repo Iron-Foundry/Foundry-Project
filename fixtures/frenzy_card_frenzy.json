@@ -1,0 +1,35 @@
+{
+  "factor": 1.25,
+  "cases": [
+    {
+      "items": [
+        {"name": "Tanzanite fang", "points": 100, "required": 6, "duplicate_required": 1},
+        {"name": "Magic fang", "points": 40, "required": 1, "duplicate_required": 1}
+      ],
+      "obtained": {"Tanzanite fang": 1, "Magic fang": 1},
+      "frenzy": true,
+      "card_points": 175
+    },
+    {
+      "items": [
+        {"name": "Tanzanite fang", "points": 100, "required": 6, "duplicate_required": 1},
+        {"name": "Magic fang", "points": 40, "required": 1, "duplicate_required": 1}
+      ],
+      "obtained": {"Tanzanite fang": 1},
+      "frenzy": false,
+      "card_points": 100
+    },
+    {
+      "items": [{"name": "Vorki", "points": 100, "required": 1, "duplicate_required": 1}],
+      "obtained": {"Vorki": 3},
+      "frenzy": true,
+      "card_points": 188
+    },
+    {
+      "items": [],
+      "obtained": {},
+      "frenzy": false,
+      "card_points": 0
+    }
+  ]
+}
