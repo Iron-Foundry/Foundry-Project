@@ -76,6 +76,7 @@ Memory and process
 - `check_the_live_service`: "check <service>'s docs, routes or data" means fetch the deployed service (`/openapi.json`, `/docs`, one sample request), never its local repo or git log. Digest: [[check-the-live-service]].
 - `other_repos_are_not_yours`: work in another repository is the one act the operator asks for; never track, gate-check or remind about its todo rows or releases. Digest: [[other-repos-are-not-yours]].
 - `grep_from_the_writer`: before you hand over a grep for a log line, read the code or library that writes the line and build the pattern from its format. Digest: [[api-access-log-format]].
+- `isolate_independent_failures`: a failure in one service, event, job or sync step never stops work that does not depend on it; give each independent unit its own failure boundary that logs the cause and goes on. Digest: [[isolate-independent-failures]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK
