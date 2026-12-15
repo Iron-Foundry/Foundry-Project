@@ -3,7 +3,8 @@
   "channel": "foundry:frenzy_discord",
   "_claimed_comment": "`command.claimed_ids` lists every Discord id api-backend records for another event. A setup claims an existing object only when the site has no id for it, and never one in this list.",
   "_standings_comment": "`standings_command` redraws the standings card in the standings channel. The bot edits the message `standings_message_id` names, or posts a new one when it is null or gone, then POSTs `standings_report` to /frenzy/events/{event_id}/discord/standings. `colour_index` is the team's board position, so a team keeps its colour when the rank changes.",
-  "actions": ["setup", "sync", "teardown", "teardown_team", "standings"],
+  "_feed_comment": "`feed_command` posts a team's feed lines into its drops channel `channel_id`, one Discord message per entry of `messages`, with no mentions. A team without a drops channel gets no command.",
+  "actions": ["setup", "sync", "teardown", "teardown_team", "standings", "feed"],
   "voice_channels_per_team": 3,
   "command": {
     "action": "setup",
@@ -23,6 +24,7 @@
         "category_id": null,
         "general_channel_id": null,
         "planning_channel_id": null,
+        "drops_channel_id": null,
         "voice_channel_ids": [],
         "name": "Abyssal Ashes",
         "slug": "abyssal-ashes",
@@ -43,6 +45,7 @@
         "category_id": 910000000000000011,
         "general_channel_id": 910000000000000012,
         "planning_channel_id": 910000000000000013,
+        "drops_channel_id": 910000000000000017,
         "voice_channel_ids": [910000000000000014, 910000000000000015, 910000000000000016]
       }
     ]
@@ -56,6 +59,7 @@
       "category_id": "910000000000000011",
       "general_channel_id": "910000000000000012",
       "planning_channel_id": "910000000000000013",
+      "drops_channel_id": "910000000000000017",
       "voice_channel_ids": ["910000000000000014", "910000000000000015", "910000000000000016"]
     }
   },
@@ -71,6 +75,12 @@
     ]
   },
   "standings_report": {"standings_message_id": 910000000000000006},
+  "feed_command": {
+    "action": "feed",
+    "event_id": "7",
+    "channel_id": "910000000000000017",
+    "messages": ["**Approved** · Iron Ada (Abyssal Ashes) · **Tanzanite fang** from Zulrah"]
+  },
   "teardown_result": {
     "category_id": null,
     "rules_channel_id": null,
