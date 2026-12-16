@@ -1,7 +1,7 @@
 [project]
 name = "foundry-discord-e2e"
 version = "0.0.0"
-description = "End-to-end tests for the discord -> api and api -> runelite seams"
+description = "End-to-end tests for the discord -> api seam"
 requires-python = ">=3.13"
 dependencies = [
     "anyio>=4.11.0",

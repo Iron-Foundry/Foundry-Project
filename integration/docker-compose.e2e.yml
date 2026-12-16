@@ -1,8 +1,8 @@
 # Self-contained end-to-end stack for cross-service integration tests.
 # Brings up Postgres + Valkey + api-backend + web-app with throwaway test
 # credentials, exposing api (8000), web (3000) and postgres (5432) to the host
-# so the Playwright (web -> api -> DB) and discord_e2e (discord -> api,
-# api -> runelite) suites can drive the running stack.
+# so the Playwright (web -> api -> DB) and discord_e2e (discord -> api)
+# suites can drive the running stack.
 #
 #   docker compose -f integration/docker-compose.e2e.yml up --build -d
 #

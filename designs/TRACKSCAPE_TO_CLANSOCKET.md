@@ -1,6 +1,6 @@
 # TrackScape to ClanSocket
 
-The map for replacing the TrackScape Connector plugin with ClanSocket as the only in-game source. Status: mapped 2026-12-16. Work list rows `TSC-1` to `TSC-7`, one per slice. `TSC-1` (phase 1, the clan-wide intake) is built.
+The map for replacing the TrackScape Connector plugin with ClanSocket as the only in-game source. Status: mapped 2026-12-16. Work list rows `TSC-1` to `TSC-7`, one per slice. `TSC-1` (phase 1, the clan-wide intake) is built and live. `TSC-2` to `TSC-7` are built: metric names, the relay containers and Discord to game, the online status message (S1 by rank, picked 2026-12-16), the event containers, Final Stats, and the TrackScape removal.
 
 ## What TrackScape feeds today
 
@@ -101,7 +101,7 @@ E1 grouped (`previews/clan-chat/events.html`, renderer `events.py`, split `event
 - A hardcore death adds Final Stats: five lossless WebP images the bot draws, each in its own MediaGallery under the death line. The bench renderer `previews/clan-chat/final_stats_images.py` (with `final_stats_draw.py` and `final_stats_lists.py`) holds the layout, the colours and the fonts to copy. All four images use one stone panel style.
   - Levels: the skill tab layout, 3 columns of stone slots, each with the `Staticons` skill icon, the level in yellow and the xp in orange, then a total level and total xp slot.
   - Kill counts: every boss the KC source tracks, a count of 0 included in grey, 2 columns of rows. The bench shows the 72 wom.py boss metrics and Guardians of the Rift, which uses the `RIFTS_CLOSED` activity icon.
-  - The boss list comes from wom.py `Metric` (`wom/enums.py:165-237`, wom-py 3.4.0 in api-backend), not from Foundry's own tables. `discord-utils/chat_events/data/bosses.toml` (65 bosses, read by `chat_events/lookups.py`) and the `ALL_BOSSES` list in `discord-utils/command_infra/otw.py` go. The toml lacks Brutus, Doom of Mokhaiotl, Mad Angel, Sarachnis, Scorpia, Shellbane Gryphon, The Fractured Archive, The Royal Titans and Yama, and keeps a Herbiboar that wom.py does not have. OSRSClans serves no boss list (spec 1.15.8).
+  - The boss list comes from wom.py `Metric` (`wom/enums.py:165-237`, wom-py 3.4.0 in api-backend), not from Foundry's own tables. `discord-utils/chat_events/data/bosses.toml` (65 bosses, read by `chat_events/lookups.py`) goes.. The toml lacks Brutus, Doom of Mokhaiotl, Mad Angel, Sarachnis, Scorpia, Shellbane Gryphon, The Fractured Archive, The Royal Titans and Yama, and keeps a Herbiboar that wom.py does not have. OSRSClans serves no boss list (spec 1.15.8).
   - The wom.py list is a fixed enum (`wom/enums.py:83-90` maps an unknown key to `Metric.Unknown`). A new boss arrives with a wom.py upgrade, the same step as a toml edit today.
   - The `!kc` aliases move to one reusable alias model in the database, keyed by the WOM metric, for bosses, skills and clue tiers alike. The same model holds one display name per metric.
   - The display name is the Wise Old Man name. wom.py carries no names. WOM keeps them in `server/src/utils/shared/metric.utils.ts` (`SkillProps`, `BossProps` and the activity props, for example `'Chambers Of Xeric (CM)'`).
@@ -144,11 +144,11 @@ E1 grouped (`previews/clan-chat/events.html`, renderer `events.py`, split `event
    - The bot opens a new container message at 25 lines, or 1 minute after the container opened.
    - Each line is the rank icon, the RSN in bold, and the text. The rank icons are the OSRSClans clan rank sprites, sent as application emojis.
    - The look is L3 Accent and foot (`previews/clan-chat/clan-chat.html`), picked 2026-12-16: the clan gold accent bar and a `-#` foot line with the message count and the starting minute.
-   - The starting minute is a Discord timestamp, `<t:{unix}:t>`, so each reader sees it in their own zone. The bots already write `<t:...:R>` and `<t:...:f>` (`discord-server/features/ballot_booth/views.py:57,102`).
-   - A broadcast closes the open chat container. The next member line opens a new one.
+   - The starting minute is a Discord timestamp, `<t:{unix}:t>`, so each reader sees it in their own zone. The bots already write `<t:...:R>` (`discord-server/features/info_panel/views/sections/achievements.py:24`).
+   - A broadcast, a chat command answer and the online status message close the open chat container. The next member line opens a new one.
    - The 1 minute counts from the first line of the container.
    - A member's message in the relay channel goes to the game through the OSRSClans broadcast route (`app/services/osrsclans/clan_broadcast.py` `broadcast_line`), not through the OSRSClans chat bridge.
-   - The game line is `[<col=5865f2>Discord</col>] RSN: text`. The brackets, the RSN and the text are white with no tag, and "Discord" is Discord blurple. The RSN is the sender's linked primary RSN. The text needs the game's escapes for `<` and `>`.
+   - The game line is `[<col=5865f2>Discord</col>] RSN: text`. The brackets, the RSN and the text are white with no tag, and "Discord" is Discord blurple. The RSN is the sender's linked primary RSN. The text needs the game's escapes for `<` and `>`. A sender with no linked RSN is refused: the bot removes the message, sends nothing to the game, and tells the sender alone to link an RSN. The plugin shows a broadcast as `GAMEMESSAGE` (`GameChatEmitter.java:114`), which its chat tracker never sends (`SocialConstants.java:31-33`), so a `[Discord]` line does not echo back.
    - The bot removes the member's message and reposts it in its own container: D2 Tight (`previews/clan-chat/bridge.html`), picked 2026-12-16. Each line is the rank icon, the bold primary RSN and the text, with a Discord to OSRS logo at the top right (a Section Thumbnail), a blurple accent, and a `-#` foot with no separator.
    - The bot sends the pending edits of an open container at most once every 3 seconds. A faster edit rate meets the Discord rate limit. This rule covers the event containers too.
    - Every footer of the relay (the chat container, the event messages, the online status message) uses a Discord timestamp, never a server-formatted time.
@@ -166,13 +166,9 @@ E1 grouped (`previews/clan-chat/events.html`, renderer `events.py`, split `event
 
 - **Coverage:** TrackScape needs one member with the plugin online. ClanSocket needs members with ClanSocket and the Clan chat switch on. Is the switch in the clan preset?
 - **Text form:** ClanSocket `text` has no formatting tags. TrackScape text has tags, which `render_broadcast` resolves. The parser patterns need a check against tag-free broadcast text, with fixtures from real ClanSocket frames.
-- **Chat container:** does a chat command answer or the status message close the open container, as a broadcast does?
-- **Unlinked sender:** a member with no linked RSN sends a message in the relay channel. Does the bot refuse it, or send it with the Discord name?
-- **Broadcast echo:** the plugin shows the broadcast line in the game chat. Does a ClanSocket `chat` frame then send it back, so the bot must drop that echo from the game chat container?
 - **Chat container limits:** the 25 chat lines go in one TextDisplay, so the component cap does not apply. The 4000-character cap does. A line is about 36 characters of emoji markup, the RSN and the text. 25 lines stay under the cap only if a game chat line is at most about 100 characters. The game's chat length limit needs a check, and the bot opens a new message early when the next line passes 4000.
-- **OSRSClans art:** the event messages wait on OSRSClans for the quest reward scrolls. The leagues icon has a sprite stand-in on the bench. Skill icons are the OSRSClans 50 x 50 skill sprites (4236-4258).
-- **Final Stats source:** do the skill levels and kill counts come from Wise Old Man, which Foundry reads today, or from the ClanSocket `stats` snapshot? The snapshot needs the skills snapshot switch, and only a member who runs ClanSocket sends it.
-- **Model still tables:** does OSRSClans serve the activity to boss NPC table and the pet item to follower NPC table, or does Foundry keep them?
+- **OSRSClans art:** the event messages wait on OSRSClans for the quest reward scrolls. The leagues icon is the Leagues VI sprite (5810). Skill icons are the OSRSClans `Staticons` and `Staticons2` sprites (197-228).
+- **Decided 2026-12-16:** Final Stats reads skills and kill counts from Wise Old Man. Foundry keeps the activity to boss NPC and pet item to follower NPC tables in api-backend until OSRSClans serves them. The online status message look goes on the bench first.
 - **Hidden count:** each frame carries `accountHash`, so the count is the set of hidden hashes. Does a hidden member's frame keep `accountHash`?
 - **`POST /ccdispatch`:** what calls it today? No caller exists in this repository.
 - **Dedupe:** does the destination's `dedupe_chat` also drop the copies that several members send of one broadcast? If yes, Foundry's own dedupe covers only the overlap with `/ccingest`.

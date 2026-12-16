@@ -4,16 +4,10 @@ set -euo pipefail
 # Requires: infisical login with access to both dev and prod environments.
 # Requires: ~/.ssh/id_rsa with access to prod server.
 
-PROJECT_ID=9047f633-a675-497c-8ca2-1e75ffd95db9
-SSH_HOST=193.181.23.235
-SSH_USER=salt
-TUNNEL_PORT=15432
+source "$(dirname "$0")/lib/database.sh"
+
 PG_IMAGE=postgres:17-alpine
 HEALTH_TIMEOUT=120
-
-get_secret() {
-  infisical secrets get "$1" --env="$2" --projectId="$PROJECT_ID" --plain
-}
 
 # docker compose substitutes ${POSTGRES_*} from the process environment, which
 # only Infisical can supply here - there is no committed .env.
@@ -44,23 +38,13 @@ fi
 
 echo "Fetching connection details from Infisical..."
 PROD_USER=$(get_secret POSTGRES_USER prod)
-PROD_PASS=$(get_secret POSTGRES_PASSWORD prod | python3 -c "import sys,urllib.parse; print(urllib.parse.unquote(sys.stdin.read().strip()))")
+PROD_PASS=$(get_secret POSTGRES_PASSWORD prod | urldecode)
 PROD_DB=$(get_secret POSTGRES_DB prod)
 DEV_USER=$(get_secret POSTGRES_USER dev)
 DEV_PASS=$(get_secret POSTGRES_PASSWORD dev)
 DEV_DB=$(get_secret POSTGRES_DB dev)
 
-SSH_CTRL=$(mktemp -u)
-cleanup() {
-  ssh -S "$SSH_CTRL" -O exit "$SSH_USER@$SSH_HOST" 2>/dev/null || true
-}
-trap cleanup EXIT
-
-echo "Opening SSH tunnel to prod (passphrase required)..."
-ssh -i ~/.ssh/id_rsa \
-  -MS "$SSH_CTRL" \
-  -fNL "${TUNNEL_PORT}:127.0.0.1:5432" \
-  "$SSH_USER@$SSH_HOST"
+open_prod_tunnel
 
 DUMP="/tmp/foundry-dump-$(date +%Y%m%d%H%M%S).dump"
 LOCAL_DUMP="/tmp/foundry-local-$(date +%Y%m%d%H%M%S).sql"

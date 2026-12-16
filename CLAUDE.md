@@ -151,7 +151,7 @@ Defined in `docker-compose.yml`. Services: PostgreSQL 17, MongoDB 8, Valkey 8 (R
 
 ### api-backend
 
-FastAPI app with lifespan-managed services. On startup it connects PostgreSQL (SQLAlchemy async) and Valkey; if `WOM_GROUP_ID` is set it starts `WomNameChangeService`, `ClanStatsService`, and `RankingService`; it runs background tasks `_discord_chat_subscriber` (Valkey pubsub to WebSocket broadcast) and `_party_expiry_task`. DB migrations via Alembic (`alembic/versions/`). Auth is Discord OAuth2 + JWT (HS256). Routers: assets, auth, badges, clan, config, content, events, members, parties, ranking, staff, surveys, ccdispatch.
+FastAPI app with lifespan-managed services. On startup it connects PostgreSQL (SQLAlchemy async) and Valkey; if `WOM_GROUP_ID` is set it starts `WomNameChangeService`, `ClanStatsService`, and `RankingService`; it runs `DiscordChatService` (Valkey pubsub from the Discord relay to the OSRSClans broadcast route) and `PartyExpiryService`. In-game data arrives as signed OSRSClans ClanSocket batches on `POST /clansocket/batches`. DB migrations via Alembic (`alembic/versions/`). Auth is Discord OAuth2 + JWT (HS256). Routers: assets, auth, badges, clan, clansocket, config, content, members, parties, ranking, staff, surveys.
 
 ### web-app
 

@@ -50,7 +50,7 @@ The Iron Foundry Project is a community platform for the Iron Foundry OSRS clan.
 | `collection_log_slots` | Number of collection log slots obtained |
 | `collection_log_slots_max` | Total possible collection log slots |
 
-**Source:** TrackScape RuneLite plugin via the `/ccingest` API endpoint
+**Source:** the ClanSocket RuneLite plugin, through OSRSClans, via the `/clansocket/batches` API endpoint
 **Storage:** `users` table and `events` table
 **Why:** Clan leaderboards and activity feeds
 **User control:** A `stats_opt_out` flag disables all loot, donation, and collection log tracking. Set it via `/privacy` in Discord or the web account page.
@@ -220,7 +220,7 @@ The Discord bot logs the following server events to a dedicated Discord forum ch
 |---|---|---|
 | Discord OAuth2 | Login and authentication | Redirect only. Discord returns your user ID, username, avatar, and guild membership. |
 | WiseOldMan API | Clan leaderboard statistics | Clan group ID only - no personal data is sent. |
-| TrackScape / RuneLite plugin | In-game event ingestion | Clan chat events are pushed to our `/ccingest` endpoint by the plugin running on your client. |
+| OSRSClans / ClanSocket RuneLite plugin | In-game event ingestion | The plugin on your client sends clan chat and game events to OSRSClans, which forwards them to our `/clansocket/batches` endpoint. Messages from the Discord relay channel go to the game clan chat through OSRSClans. |
 
 No third-party analytics, advertising networks, or data brokers are used.
 

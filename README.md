@@ -26,7 +26,7 @@ dispatches a GitHub Actions workflow in this repo that advances the recorded com
 | Service | Stack | Purpose |
 |---|---|---|
 | **discord-server** | Python 3.14+, discord.py | Core bot - ticket system, role management, action logging, server automation |
-| **discord-utils** | Python 3.14+, discord.py | Utility bot - temporary voice channels, music playback, OTW image generation, clan event relay |
+| **discord-utils** | Python 3.14+, discord.py | Utility bot - temporary voice channels, music playback, clan event relay |
 | **discord-event** | Python 3.14+, discord.py | Event bot - clan events, their team channels and roles, event hosts |
 
 ### Backend & Frontend

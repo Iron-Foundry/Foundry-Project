@@ -303,7 +303,7 @@ render as hover-preview links.
 - `#section-id` optionally jumps to a heading anchor on that page.
 - `|Custom text` optionally overrides the link label.
 
-[[plugin:trackscape-connector|Trackscape Connector]]
+[[plugin:clansocket|ClanSocket]]
 
 Use the **Reference** toolbar button to browse pages and insert the correct shortcode
 (including picking a specific section).

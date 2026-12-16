@@ -295,7 +295,7 @@ EOF
   step "Playwright (web -> api -> DB)" bash -c \
     'cd "$ROOT/integration/e2e" && "$BUN" install >/dev/null && "$BUN" run browser >/dev/null && "$BUN" run test'
 
-  step "discord_e2e (discord -> api, api -> runelite, auth journey)" bash -c \
+  step "discord_e2e (discord -> api, auth journey)" bash -c \
     'cd "$ROOT/integration/discord_e2e" && "$UV" sync >/dev/null && "$UV" run pytest -q -p no:cacheprovider'
 }
 

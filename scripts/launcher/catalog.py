@@ -106,6 +106,20 @@ CATALOG: tuple[Action, ...] = (
         requires=("bash", "docker"),
         warning="Writes to the running stack's database.",
     ),
+    Action(
+        slug="sync-wom-names",
+        section="Maintenance",
+        label="sync wom metric names",
+        summary=(
+            "Fills the WOM metric names and !kc aliases from the pinned WOM and "
+            "RuneLite sources. Run it after each wom.py upgrade."
+        ),
+        build=jobs.sync_wom_metric_names,
+        choices=(Choice("env", "Environment", ("dev", "prod")),),
+        flags=(Flag("apply", "Apply (off = dry run)"),),
+        requires=("bash", "infisical", "uv"),
+        warning="With apply on, rewrites the wom_metric_names table.",
+    ),
 )
 
 BY_SLUG = {action.slug: action for action in CATALOG}

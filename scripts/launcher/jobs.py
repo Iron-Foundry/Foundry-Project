@@ -63,6 +63,11 @@ def backfill_events(options: Options) -> list[Step]:
     return [sh("scripts/backfill-events.sh", *args)]
 
 
+def sync_wom_metric_names(options: Options) -> list[Step]:
+    args = [f"--env={options['env']}"] + (["--apply"] if options["apply"] else [])
+    return [sh("scripts/sync-wom-metric-names.sh", *args)]
+
+
 def docker_cleanup(options: Options) -> list[Step]:
     args = ["--dry-run"] if options["dry_run"] else []
     return [sh("scripts/docker-cleanup.sh", *args)]
