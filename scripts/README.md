@@ -15,7 +15,6 @@ prompts for each script's options. See [The launcher](#the-launcher) below.
 | `migrate-clan-rank-to-lowercase.sh` | One-off `users.clan_rank` migration to WOM role format |
 | `run-tests.ps1` | PowerShell port of the root `run-tests.sh` monorepo test runner |
 | `sync-db.sh` / `.ps1` | Sync prod Postgres to the local dev DB over an SSH tunnel |
-| `sync-wom-metric-names.sh` | Fill `wom_metric_names` (WOM display names and `!kc` aliases) through `api-backend/scripts/sync_wom_metric_names.py`, after each wom.py upgrade. Dry run unless `--apply` |
 | `lib/database.sh` | Sourced by the scripts above: the Infisical secrets, the prod SSH tunnel and `set_database_url` |
 
 ## The launcher
@@ -33,7 +32,6 @@ its PEP 723 dependencies on first run - there is nothing to install.
 ./run dev                  # backend stack in Docker, then web-app natively
 ./run test fast            # one test lane
 ./run backfill-events prod --apply
-./run sync-wom-names prod --apply  # after a wom.py upgrade
 ./run dev -- web-app       # anything after -- is appended to the command
 ```
 
