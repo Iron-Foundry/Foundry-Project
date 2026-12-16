@@ -78,6 +78,8 @@ Memory and process
 - `grep_from_the_writer`: before you hand over a grep for a log line, read the code or library that writes the line and build the pattern from its format. Digest: [[api-access-log-format]].
 - `isolate_independent_failures`: a failure in one service, event, job or sync step never stops work that does not depend on it; give each independent unit its own failure boundary that logs the cause and goes on. Digest: [[isolate-independent-failures]].
 - `sql_as_docker_exec`: hand over SQL only as a complete `docker exec` command that runs `psql` in the Postgres container, never bare SQL. Digest: [[sql-as-docker-exec]].
+- `game_text_is_white_untagged`: game chat text with no `<col=...>` tag shows white, so white text gets no colour tag. Digest: [[game-chat-default-white]].
+- `pets_repeat`: an OSRS player can get the same pet more than once, so a pet dedupe pairs frames and never blocks a second drop. Digest: [[pets-repeat]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK
