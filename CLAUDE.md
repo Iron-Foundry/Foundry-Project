@@ -82,6 +82,7 @@ Memory and process
 - `sql_as_docker_exec`: hand over SQL only as a complete `docker exec` command that runs `psql` in the Postgres container, never bare SQL. Digest: [[sql-as-docker-exec]].
 - `game_text_is_white_untagged`: game chat text with no `<col=...>` tag shows white, so white text gets no colour tag. Digest: [[game-chat-default-white]].
 - `pets_repeat`: an OSRS player can get the same pet more than once, so a pet dedupe pairs frames and never blocks a second drop. Digest: [[pets-repeat]].
+- `linux_line_endings`: every file uses LF line endings, never CRLF; `~/.gitconfig` holds `core.autocrlf=input` over the scoop system default. Digest: [[linux-line-endings]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK
