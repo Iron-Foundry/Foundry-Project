@@ -4,14 +4,12 @@ const API_URL = process.env.E2E_API_URL ?? "http://localhost:8000";
 const MODEL = "https://osrsclans.cc/api/v1/osrs/npcs/8061/animations/7948.glb";
 
 test("players page reads its cards and may load the models", async ({ page }) => {
-  const calls: number[] = [];
-  page.on("response", (res) => {
-    if (res.url() === `${API_URL}/frenzy/active/players`) calls.push(res.status());
-  });
-  await page.goto("/activities/frenzy/players", { waitUntil: "networkidle" });
-
-  expect(calls, "the page never called /frenzy/active/players").not.toHaveLength(0);
-  expect(calls.every((s) => s === 200 || s === 404), `statuses: ${calls.join(", ")}`).toBe(true);
+  // `networkidle` can fire while the page still starts, so the journey waits for the answer.
+  const [answer] = await Promise.all([
+    page.waitForResponse((res) => res.url() === `${API_URL}/frenzy/active/players` && res.request().method() === "GET", { timeout: 20_000 }),
+    page.goto("/activities/frenzy/players"),
+  ]);
+  expect([200, 404]).toContain(answer.status());
   const state = page.getByRole("heading", { name: "Players" }).or(page.getByText("No active event right now."));
   await expect(state).toBeVisible();
 
