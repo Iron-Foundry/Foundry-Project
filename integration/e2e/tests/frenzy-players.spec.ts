@@ -10,7 +10,7 @@ test("players page reads its cards and may load the models", async ({ page }) =>
     page.goto("/activities/frenzy/players"),
   ]);
   expect([200, 404]).toContain(answer.status());
-  const state = page.getByRole("heading", { name: "Players" }).or(page.getByText("No active event right now."));
+  const state = page.getByText(/^\d+ players · \d+ teams$/).or(page.getByText("No active event right now."));
   await expect(state).toBeVisible();
 
   // The browser checks the page's CSP before Playwright sees the request, so a missing
