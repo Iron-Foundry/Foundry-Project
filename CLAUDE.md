@@ -90,6 +90,12 @@ Memory and process
 - `game_text_is_white_untagged`: game chat text with no `<col=...>` tag shows white, so white text gets no colour tag. Digest: [[game-chat-default-white]].
 - `pets_repeat`: an OSRS player can get the same pet more than once, so a pet dedupe pairs frames and never blocks a second drop. Digest: [[pets-repeat]].
 - `linux_line_endings`: every file uses LF line endings, never CRLF; `~/.gitconfig` holds `core.autocrlf=input` over the scoop system default. Digest: [[linux-line-endings]].
+- `no_heavy_workloads`: while the ban in the memory file stands, run no browser probe, suite, bake, render or Docker stack (a single bundle is allowed), because another project measures load on this machine; only the operator lifts it. Digest: [[no-heavy-workloads]].
+- `always_render_options`: every bench round shows three or more options. A look with no pick gets different structures, and a picked look in refinement gets three or more versions of it, until the operator accepts it. Digest: [[always-render-options]].
+- `a_candidate_shows_the_whole_section`: a redesign candidate draws all parts of its section together (sidebar, inner pages, search, phone menu, editor view), never one part with the rest left as today. Digest: [[guides-are-a-dense-wiki]].
+- `guides_stay_a_dense_wiki`: Resources & Guides is data dense and wiki-like on purpose; a candidate keeps small text, tight rows and all folders in view, never a poster title, figures or wide gaps. Digest: [[guides-are-a-dense-wiki]].
+- `frenzy_item_values_stay_visible`: a PVM Frenzy page shows each item with its own value at all times, never behind a press, a hover or a dialog, with large item images, grey for an item the team does not hold, and a Frenzy effect in the lava look. Digest: [[frenzy-item-values-stay-visible]].
+- `a_comment_names_the_last_asked_part`: a short comment on a bench round is about the part the operator asked for last; vary that part alone, keep a picked layout, and ask one question when the comment fits two parts. Digest: [[a-comment-names-the-last-asked-part]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK

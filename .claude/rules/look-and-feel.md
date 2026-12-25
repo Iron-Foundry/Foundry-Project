@@ -33,7 +33,7 @@ The preview bench is the `previews/` folder at the repository root. Where the wo
 ## The operator's decision
 
 - `consult_before_layout`: a layout, design or styling change needs the plan approved first. A diagnosis is not a licence to edit.
-- `refine_without_asking`: while a picked look is refined, put each round on the bench and read the feedback. Never ask the operator to pick between refinements. The operator says when the look is done.
+- `refine_without_asking`: while a picked look is refined, put three or more versions of it on the bench each round and read the feedback. The operator says when the look is done.
 - `settle_the_page_first`: refine a chosen page shape part by part in its own look first. What a press on it opens waits until the operator approves the page.
 - `a_pick_is_not_a_build`: a pick on the bench ("lets do D4") moves the bench on. Product code changes only on the operator's build word.
 - `a_pick_word_shared_by_options_is_asked`: when a pick word fits more than one option, ask which option before building.
@@ -69,7 +69,10 @@ The preview bench is the `previews/` folder at the repository root. Where the wo
 | The frenzy draft's on-the-clock captain name pulses without end. It and the T4 pick spotlight also play under `prefers-reduced-motion`, by the operator's ruling | `.draft-clock-pulse` and the `draft-*` motion classes in `web-app/styles/globals.css` |
 | On the frenzy Players page, each player's drops spiral up round the player and the boss without end, with wisp trails. They stand still under `prefers-reduced-motion` | `web-app/src/components/frenzy/players/three/wisps.ts` |
 | On the leaderboards, the 3D figures play their idle animations, and the lava pool, its streams, embers and bubbles move, without end. A scene draws only while it is on screen, and stands still under `prefers-reduced-motion` | `web-app/src/components/leaderboards/stage/` |
-| A frenzy card with Frenzy active burns on its bottom edge, with flame tongues and rising embers, without end. It also plays under `prefers-reduced-motion`, by the operator's ruling, through `!important` animations that beat the stop in `web-app/src/index.css` | the `frenzy-fire-*` classes in `web-app/styles/globals.css` |
+| On the frenzy board, lava flows in the foot of a boss row with Frenzy active and through its empty places, with embers and a warm light, without end. It also plays under `prefers-reduced-motion`, by the operator's ruling | `web-app/src/components/frenzy/lava/` |
+| On the lava pages, embers rise and the photo glow swells without end. They stop under `prefers-reduced-motion` | `.embers` and `.photo-glow` in `web-app/styles/info.css` |
+| On the lava pages, the 3D figures, the forge of Login and the lava pool of the members area move without end. They stand still under `prefers-reduced-motion` | `web-app/src/components/lava/` and `web-app/src/components/members/memberStage.ts` |
+| On Resources & Guides, light runs along the vine lines without end. It stops under `prefers-reduced-motion` | `.flow-light` in `web-app/styles/guides.css` |
 - `type_sizes_are_rem`: a type size is a rem token, never a px value. The reader's text size is the root font size.
 - `classes_are_tokens`: a class names a theme token or a native step, never a bracket value. A missing value becomes a token first.
 
