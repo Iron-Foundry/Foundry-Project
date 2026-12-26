@@ -182,8 +182,10 @@ start_integration_infra() {
   vk_port="$(docker port "$INFRA_VK" 6379/tcp | head -1 | sed 's/.*://')"
   [ -n "$pg_port" ] && [ -n "$vk_port" ] || return 1
 
+  # The image first runs a setup server that listens on the socket alone and then
+  # stops. A check over TCP waits for the real server.
   for _ in $(seq 1 60); do
-    if docker exec "$INFRA_PG" pg_isready -U foundry -d foundry >/dev/null 2>&1 \
+    if docker exec "$INFRA_PG" pg_isready -h 127.0.0.1 -U foundry -d foundry >/dev/null 2>&1 \
        && docker exec "$INFRA_VK" valkey-cli ping >/dev/null 2>&1; then ready=1; break; fi
     sleep 0.5
   done
