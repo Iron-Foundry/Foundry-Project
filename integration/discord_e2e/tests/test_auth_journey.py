@@ -1,7 +1,7 @@
-"""Authed user journey through the running stack: JWT -> mutate -> DB -> close.
+"""Authed user journey through the running stack: JWT -> mutate -> DB -> delete.
 
 Mints the same HS256 JWT the api issues after Discord OAuth, then drives a
-party create/read/update/close lifecycle through real gunicorn + Postgres,
+playlist create/read/update/delete lifecycle through real gunicorn + Postgres,
 asserting persistence in the DB at each step.
 """
 
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 import asyncpg
 import httpx
@@ -30,49 +31,51 @@ def _token() -> str:
     return jwt.encode(payload, JWT_SECRET, algorithm="HS256")
 
 
-async def _party_status(party_id: str) -> str | None:
+async def _stored_name(playlist_id: int) -> str | None:
     conn = await asyncpg.connect(DB_DSN)
     try:
         return await conn.fetchval(
-            "SELECT status FROM parties WHERE id = $1", party_id
+            "SELECT name FROM playlists WHERE id = $1", playlist_id
         )
     finally:
         await conn.close()
 
 
-async def test_authed_party_journey() -> None:
+async def test_authed_playlist_journey() -> None:
     auth = {"Authorization": f"Bearer {_token()}"}
+    name = f"Journey {uuid4().hex[:8]}"
     async with httpx.AsyncClient(base_url=API_URL, timeout=15) as client:
         created = await client.post(
-            "/parties/",
-            json={"activity": "Nightmare", "max_size": 5, "vibe": "sweat"},
-            headers=auth,
+            "/music/playlists", json={"name": name, "is_public": True}, headers=auth
         )
         assert created.status_code == 201, created.text
-        pid = created.json()["id"]
+        assert created.json()["owner_discord_id"] == _USER_ID
+        playlist_id = created.json()["id"]
 
-        # Persisted and live in the public list.
-        assert await _party_status(pid) is not None
-        listed = await client.get("/parties/")
-        assert any(p["id"] == pid for p in listed.json())
+        # Persisted, and in the public list a visitor reads.
+        assert await _stored_name(playlist_id) == name
+        listed = await client.get("/music/playlists")
+        assert any(p["id"] == playlist_id for p in listed.json())
 
         updated = await client.patch(
-            f"/parties/{pid}", json={"activity": "Nightmare (CC)"}, headers=auth
+            f"/music/playlists/{playlist_id}",
+            json={"name": f"{name} 2"},
+            headers=auth,
         )
         assert updated.status_code == 200
-        assert updated.json()["activity"] == "Nightmare (CC)"
+        assert await _stored_name(playlist_id) == f"{name} 2"
 
-        closed = await client.delete(f"/parties/{pid}", headers=auth)
-        assert closed.status_code == 200
+        deleted = await client.delete(f"/music/playlists/{playlist_id}", headers=auth)
+        assert deleted.status_code == 204
 
-    assert await _party_status(pid) == "closed"
+    assert await _stored_name(playlist_id) is None
 
 
 async def test_invalid_token_rejected() -> None:
     async with httpx.AsyncClient(base_url=API_URL, timeout=15) as client:
         resp = await client.post(
-            "/parties/",
-            json={"activity": "x", "max_size": 2},
+            "/music/playlists",
+            json={"name": "x"},
             headers={"Authorization": "Bearer not.a.valid.jwt"},
         )
     assert resp.status_code == 401
