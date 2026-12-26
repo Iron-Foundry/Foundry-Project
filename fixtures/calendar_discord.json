@@ -1,0 +1,77 @@
+{
+  "_comment": "The calendar Discord seam. discord-server POSTs `report` to /calendar/discord/events after each change of a scheduled event, and reads `site_events` from GET /calendar/discord/site-events. api-backend publishes `commands` on `channel`, and reads the answer (`reply` or `refusal`) from the Valkey list `<channel>:reply:<request_id>`. A bot applies a command only after it sets `<channel>:claim:<request_id>` as the first one, and api-backend sets that key for a command it no longer waits for.The image of a cover command waits as base64 in `<channel>:image:<request_id>`. A cover command with `has_image` false removes the cover. discord-server POSTs `cover` to /calendar/discord/covers after it sets the banner of a site event. Asserted by api-backend/app/tests/integration/test_calendar_discord_integration.py and discord-server/tests/test_calendar_contract.py.",
+  "channel": "foundry:calendar",
+  "report": {
+    "events": [
+      {
+        "id": "940000000000000001",
+        "name": "Nex mass",
+        "description": "Bring a spec weapon.",
+        "starts_at": "2030-01-05T19:30:00+00:00",
+        "ends_at": "2030-01-05T21:30:00+00:00",
+        "location": null,
+        "channel_id": "940000000000000050",
+        "channel_name": "Events",
+        "host_name": "Oakheart",
+        "interested": 2,
+        "interested_names": ["Oakheart", "Marrow"],
+        "image_url": "https://cdn.discordapp.com/guild-events/940000000000000001/abc.png?size=2048",
+        "url": "https://discord.com/events/900000000000000000/940000000000000001"
+      }
+    ]
+  },
+  "site_events": {
+    "site_url": "https://ironfoundry.cc",
+    "events": [
+      {
+        "kind": "competition",
+        "event_id": 170500,
+        "name": "Sotw - Hunter",
+        "description": "",
+        "starts_at": "2030-01-07T16:00:00Z",
+        "ends_at": "2030-01-14T16:00:00Z",
+        "location": "https://ironfoundry.cc/competitions/170500",
+        "banner_path": "/assets/file/banner.png",
+        "cover_url": null
+      }
+    ]
+  },
+  "commands": {
+    "create": {
+      "action": "create",
+      "request_id": "r1",
+      "event": {
+        "name": "Corp mass",
+        "description": "New players are welcome.",
+        "starts_at": "2030-02-01T19:00:00Z",
+        "ends_at": "2030-02-01T21:00:00Z",
+        "channel_id": null,
+        "location": "Corporeal Beast lair"
+      }
+    },
+    "edit": {
+      "action": "edit",
+      "request_id": "r2",
+      "event_id": "940000000000000001",
+      "event": {
+        "name": "Nex mass",
+        "description": "Bring a spec weapon.",
+        "starts_at": "2030-01-05T20:00:00Z",
+        "ends_at": "2030-01-05T22:00:00Z",
+        "channel_id": "940000000000000050",
+        "location": null
+      }
+    },
+    "cancel": { "action": "cancel", "request_id": "r3", "event_id": "940000000000000001" },
+    "cover": { "action": "cover", "request_id": "r4", "event_id": "940000000000000001", "has_image": true },
+    "refresh": { "action": "refresh" }
+  },
+  "reply": { "event_id": "940000000000000001" },
+  "refusal": { "error": "Missing Permissions" },
+  "cover": {
+    "kind": "competition",
+    "event_id": 170500,
+    "banner_path": "/assets/file/banner.png",
+    "image_url": "https://cdn.discordapp.com/guild-events/940000000000000002/def.png?size=2048"
+  }
+}
