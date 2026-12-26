@@ -90,7 +90,7 @@ Memory and process
 - `game_text_is_white_untagged`: game chat text with no `<col=...>` tag shows white, so white text gets no colour tag. Digest: [[game-chat-default-white]].
 - `pets_repeat`: an OSRS player can get the same pet more than once, so a pet dedupe pairs frames and never blocks a second drop. Digest: [[pets-repeat]].
 - `linux_line_endings`: every file uses LF line endings, never CRLF; `~/.gitconfig` holds `core.autocrlf=input` over the scoop system default. Digest: [[linux-line-endings]].
-- `no_heavy_workloads`: while the ban in the memory file stands, run no browser probe, suite, bake, render or Docker stack (a single bundle is allowed), because another project measures load on this machine; only the operator lifts it. Digest: [[no-heavy-workloads]].
+- `heavy_runs_watch_resources`: check load, free memory and running containers before a suite, browser probe, bake or Docker stack, log them during the run and report the peak; the e2e stack runs alone, and another project's containers are never stopped. Digest: [[heavy-runs-watch-resources]].
 - `always_render_options`: every bench round shows three or more options. A look with no pick gets different structures, and a picked look in refinement gets three or more versions of it, until the operator accepts it. Digest: [[always-render-options]].
 - `a_candidate_shows_the_whole_section`: a redesign candidate draws all parts of its section together (sidebar, inner pages, search, phone menu, editor view), never one part with the rest left as today. Digest: [[guides-are-a-dense-wiki]].
 - `guides_stay_a_dense_wiki`: Resources & Guides is data dense and wiki-like on purpose; a candidate keeps small text, tight rows and all folders in view, never a poster title, figures or wide gaps. Digest: [[guides-are-a-dense-wiki]].
@@ -167,7 +167,7 @@ Defined in `docker-compose.yml`. Services: PostgreSQL 17, MongoDB 8, Valkey 8 (R
 
 ### api-backend
 
-FastAPI app with lifespan-managed services. On startup it connects PostgreSQL (SQLAlchemy async) and Valkey; if `WOM_GROUP_ID` is set it starts `WomNameChangeService`, `ClanStatsService`, and `RankingService`; it runs `DiscordChatService` (Valkey pubsub from the Discord relay to the OSRSClans broadcast route) and `PartyExpiryService`. In-game data arrives as signed OSRSClans ClanSocket batches on `POST /clansocket/batches`. DB migrations via Alembic (`alembic/versions/`). Auth is Discord OAuth2 + JWT (HS256). Routers: assets, auth, badges, clan, clansocket, config, content, members, parties, ranking, staff, surveys.
+FastAPI app with lifespan-managed services. On startup it connects PostgreSQL (SQLAlchemy async) and Valkey; if `WOM_GROUP_ID` is set it starts `WomNameChangeService`, `ClanStatsService`, and `RankingService`; it runs `DiscordChatService` (Valkey pubsub from the Discord relay to the OSRSClans broadcast route). In-game data arrives as signed OSRSClans ClanSocket batches on `POST /clansocket/batches`. DB migrations via Alembic (`alembic/versions/`). Auth is Discord OAuth2 + JWT (HS256). Routers: assets, auth, badges, clan, clansocket, config, content, members, ranking, staff, surveys.
 
 ### web-app
 
@@ -175,7 +175,7 @@ Entry `src/index.tsx` (Bun HTTP server). Routes via TanStack Router (`src/routes
 
 ### discord-server
 
-Entry `main.py` runs `asyncio.run(main())`. Core: `CommandHandler` (singleton managing the `app_commands.CommandTree`), `discord_client.py` (client setup with all guild intents), and `service_loader.py` / `service_handler.py` (feature loading pattern). Features are self-contained modules under `features/`: account, action_log, broadcast, member, parties, tickets, user_keys.
+Entry `main.py` runs `asyncio.run(main())`. Core: `CommandHandler` (singleton managing the `app_commands.CommandTree`), `discord_client.py` (client setup with all guild intents), and `service_loader.py` / `service_handler.py` (feature loading pattern). Features are self-contained modules under `features/`: account, action_log, broadcast, member, tickets, user_keys.
 
 
 # Research

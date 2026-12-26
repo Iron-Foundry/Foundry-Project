@@ -3,10 +3,10 @@
 # Index
 
 ## Submodules (work in the subdir and push there, not the root)
-- `discord-server` — Python 3.14+ discord.py, PostgreSQL. Entry `main.py` → `asyncio.run(main())`. `CommandHandler` singleton over `app_commands.CommandTree`; `discord_client.py`; `service_loader.py`/`service_handler.py`. Features under `features/`: account, action_log, broadcast, member, parties, tickets, user_keys.
+- `discord-server` — Python 3.14+ discord.py, PostgreSQL. Entry `main.py` → `asyncio.run(main())`. `CommandHandler` singleton over `app_commands.CommandTree`; `discord_client.py`; `service_loader.py`/`service_handler.py`. Features under `features/`: account, action_log, broadcast, member, tickets, user_keys.
 - `discord-utils` — Python 3.14+ discord.py, PostgreSQL + Valkey.
 - `discord-event` — Python 3.14+ discord.py, MongoDB.
-- `api-backend` — Python 3.14+ FastAPI + Gunicorn, PostgreSQL + Valkey. Routers: assets, auth, badges, clan, clansocket, config, content, members, music, parties, ranking, staff, surveys. Migrations `alembic/versions/`. Tests `app/tests/` (anyio, dry-run/integration; every endpoint has one).
+- `api-backend` — Python 3.14+ FastAPI + Gunicorn, PostgreSQL + Valkey. Routers: assets, auth, badges, clan, clansocket, config, content, members, music, ranking, staff, surveys. Migrations `alembic/versions/`. Tests `app/tests/` (anyio, dry-run/integration; every endpoint has one).
 - `web-app` — TypeScript, React 19, Bun. Two separate Bun servers: dev/HMR `src/index.tsx` (`bun dev`/`start`) and prod `src/prod-server.ts` (Docker CMD, OG-meta SPA injection). Shared `/embed/*` link cards in `src/embed/routes.ts` (`handleEmbedRoutes`): API reads `sources.ts`, card texts `cards/`, live text put on a baked GIF loop by `drawnCards.ts` + `gif/`. The loops in `src/embed/loops/` come from `bun run bake-link-cards` (`scripts/link-cards/`, needs a graphics card and ffmpeg). Routes `src/routes/` (TanStack Router); UI Shadcn/ui. Design baseline: `/about`, `/rules`, `/home`.
 
 ## Config / infra / tooling
