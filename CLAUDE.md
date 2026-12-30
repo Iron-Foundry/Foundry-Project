@@ -96,6 +96,8 @@ Memory and process
 - `guides_stay_a_dense_wiki`: Resources & Guides is data dense and wiki-like on purpose; a candidate keeps small text, tight rows and all folders in view, never a poster title, figures or wide gaps. Digest: [[guides-are-a-dense-wiki]].
 - `frenzy_item_values_stay_visible`: a PVM Frenzy page shows each item with its own value at all times, never behind a press, a hover or a dialog, with large item images, grey for an item the team does not hold, and a Frenzy effect in the lava look. Digest: [[frenzy-item-values-stay-visible]].
 - `a_comment_names_the_last_asked_part`: a short comment on a bench round is about the part the operator asked for last; vary that part alone, keep a picked layout, and ask one question when the comment fits two parts. Digest: [[a-comment-names-the-last-asked-part]].
+- `live_points_at_the_asked_page`: before a question or a handover about a bench page, `previews/live.json` points at that page, and the address you hand over is the `/live/` one; an open pick stays reachable on that page. Digest: [[live-points-at-the-asked-page]].
+- `no_endless_page_height`: a list that grows with data is a virtual list in a box that ends at the fold, from the first bench round on, with mock data long enough to scroll; never a page as tall as its list, and never a "Show more" button in its place. Digest: [[no-endless-page-height]].
 - `feedback_capture`: a user correction becomes one new one-line rule here plus one memory file, so it survives the session.
 
 # VERIFYING WORK
